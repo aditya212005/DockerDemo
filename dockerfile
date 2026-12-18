@@ -1,11 +1,11 @@
 #FROM where we specify the base image python here as a base image for runtime 
-FROM python: 3.8-slim 
+FROM python:3.12-slim 
 
 #Set the working directory in the container 
 WORKDIR /app
 
 #Copy the current directory contents into the container at /app
-COPy . /app
+COPY . /app
 
 #install any packages specified in requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt 
@@ -14,9 +14,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 EXPOSE 5000
 
 #Define environemnt variable 
-ENV FLASK_APP-app.py
+ENV FLASK_APP=app.py
 
 #Run the Flask App 
-CMD [
-    "flask", "run", "--host=0.0.0.0"
-]
+CMD ["flask", "run", "--host=0.0.0.0"]
